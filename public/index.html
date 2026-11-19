@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a daily routine around your city's outdoor air forecast.">
+  <title>Airshift · Urban air planner</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Airshift home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Airshift</a>
+    <a class="header-link" href="#sources">Data &amp; guidance</a>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <p class="eyebrow"><span class="dot"></span> Urban air planner</p>
+        <h1>Make a plan for<br>the air outside.</h1>
+      </div>
+      <p>See when pollution may ease, then plan trips, time at home, and shared routines around the forecast.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="card forecast" aria-labelledby="forecast-title">
+        <div class="card-top">
+          <div><p class="eyebrow">Local conditions</p><h2 id="forecast-title">Air outlook</h2></div>
+          <label class="city-label" for="city"><span id="city-label">City</span><select id="city" name="city" aria-labelledby="city-label"></select></label>
+        </div>
+        <div class="mode-strip">
+          <span id="mode-label">Modeled forecast</span>
+          <button id="switch-mode" type="button">Try a practice scenario</button>
+        </div>
+        <p id="forecast-status" role="status"></p>
+        <div id="reading" hidden>
+          <div class="current">
+            <div class="reading-left">
+              <p class="eyebrow">Current US AQI</p>
+              <strong class="aqi" id="aqi"></strong>
+              <p id="band"></p>
+            </div>
+            <div class="reading-right">
+              <p>PM<sub>2.5</sub></p><strong id="pm"></strong>
+              <small id="timestamp"></small>
+            </div>
+          </div>
+          <div class="trend-heading"><h3>Next 12 hours</h3><span id="lowest"></span></div>
+          <ol class="trend" id="trend" aria-label="Hourly US AQI forecast"></ol>
+          <p class="caption">Times are local. A lower forecast does not guarantee safe conditions.</p>
+        </div>
+      </section>
+
+      <section class="card planner" aria-labelledby="planner-title">
+        <p class="eyebrow">Routine builder</p>
+        <h2 id="planner-title">Plan your day</h2>
+        <p class="muted">Tell us how you get around and who you’re planning for.</p>
+        <form id="planner-form">
+          <label for="travel"><span id="travel-label">Usual travel</span><select id="travel" name="travel" aria-labelledby="travel-label">
+            <option value="car">Car or two-wheeler</option>
+            <option value="transit">Public transport</option>
+            <option value="walk">On foot</option>
+            <option value="remote">Mostly at home</option>
+          </select></label>
+          <label for="household"><span id="household-label">Planning for</span><select id="household" name="household" aria-labelledby="household-label">
+            <option value="family">Family or household</option>
+            <option value="individual">Just me</option>
+            <option value="community">Building or community group</option>
+          </select></label>
+          <label class="checkbox"><input type="checkbox" name="flexible" checked> I can shift the time of an errand</label>
+          <label class="checkbox"><input type="checkbox" name="ai" checked> Use on-device AI</label>
+          <p class="caption model-note">The first AI run downloads about 140 MB. Your routine choices stay on this device.</p>
+          <button class="primary" type="submit" id="plan-button" disabled>Make my plan <span aria-hidden="true">↗</span></button>
+          <p id="plan-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="results" id="results" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><h2 id="results-title">Your routine</h2><p id="plan-source"></p></div>
+      <div id="steps" class="steps"></div>
+      <details id="ai-trace" hidden><summary>See what the model considered</summary><pre id="ai-prompt"></pre><p id="ai-choice"></p></details>
+    </section>
+
+    <footer id="sources">
+      <strong>Data &amp; guidance</strong>
+      <p>Modeled outdoor estimates from <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo and CAMS</a>. Read <a href="https://www.airnow.gov/aqi/aqi-basics/">AirNow’s US AQI guide</a> and the <a href="https://www.epa.gov/emergencies-iaq/emergencies-and-indoor-air-quality-iaq">EPA’s indoor air guidance</a>. Follow local advisories for decisions about outdoor activity.</p>
+    </footer>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

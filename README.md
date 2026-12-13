@@ -2,6 +2,8 @@
 
 Airshift helps households and community groups plan around outdoor air pollution in eight Indian cities. It pairs a modeled air-quality outlook with a daily routine for travel, home, and shared activities.
 
+Try the [Airshift demo](https://airshift-aq.vercel.app/). For project inquiries, see the portfolio of maintainer [Umar Al Mukhtar Ibrahimkutty](https://umaralmukhtar.dev/).
+
 ## Run locally
 
 ```sh
